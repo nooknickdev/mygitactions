@@ -1,0 +1,18 @@
+name: CI Pipeline          # ชื่อ workflow
+
+on:                        # event ที่จะให้ workflow ทำงาน
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:                      # แต่ละ job คือ 1 กลุ่มงาน (run บน runner 1 เครื่อง)
+  build-and-test:          # ชื่อ job
+    runs-on: ubuntu-latest # เลือก OS ที่จะให้รัน
+
+    steps:                 # list ของ step ที่จะรันเรียงตามลำดับ
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Run tests
+        run: npm test
